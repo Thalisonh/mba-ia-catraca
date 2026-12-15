@@ -42,7 +42,7 @@ export async function cancelRoutes(app: FastifyInstance): Promise<void> {
       const result = await cancelEvent(app.db, req.user!.id, req.params.id);
       if (!result) return notFound(req, reply);
       return renderManagementPage(app, req, reply, result.event, {
-        notice: `Evento cancelado. ${result.refunded} ingressos estornados e ${result.cancelled} cancelados.`,
+        notice: `Evento cancelado. ${plural(result.refunded, 'ingresso estornado', 'ingressos estornados')} e ${plural(result.cancelled, 'cancelado', 'cancelados')}.`,
       });
     } catch (err) {
       if (err instanceof EventStateError) {
@@ -52,4 +52,8 @@ export async function cancelRoutes(app: FastifyInstance): Promise<void> {
       throw err;
     }
   });
+}
+
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
 }

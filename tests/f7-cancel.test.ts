@@ -224,7 +224,7 @@ describe('F7 — cancelamento de evento', () => {
 
     const res = await env.app.inject({ method: 'POST', url: `/organizer/events/${eventId}/cancel`, headers: { cookie } });
     assert.equal(res.statusCode, 200);
-    assert.match(res.body, /Evento cancelado\. 1 ingressos estornados e 1 cancelados\./);
+    assert.match(res.body, /Evento cancelado\. 1 ingresso estornado e 1 cancelado\./);
     for (const body of [res.body, (await env.app.inject({ method: 'GET', url: `/organizer/events/${eventId}`, headers: { cookie } })).body]) {
       assert.doesNotMatch(body, new RegExp(`action="/organizer/events/${eventId}/edit"`));
       assert.doesNotMatch(body, new RegExp(`action="/organizer/events/${eventId}/publish"`));
