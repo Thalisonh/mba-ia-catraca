@@ -3,6 +3,7 @@ import { eventRoutes } from './events/routes.js';
 import { registerPurchaseEngine } from './tickets/index.js';
 import { storefrontRoutes } from './storefront/routes.js'; // F4
 import { partnerRoutes } from './partner/routes.js'; // F5
+import { checkinRoutes } from './checkin/routes.js';
 
 /**
  * Ponto único de registro das rotas das features.
@@ -14,4 +15,5 @@ export async function registerFeatures(app: FastifyInstance): Promise<void> {
   registerPurchaseEngine(); // F3
   await app.register(storefrontRoutes); // F4
   await app.register(partnerRoutes, { prefix: '/api/partner' }); // F5
+  await app.register(checkinRoutes); // F6
 }
