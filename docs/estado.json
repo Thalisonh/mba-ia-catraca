@@ -13,14 +13,14 @@
       "id": "F2",
       "nome": "Eventos do organizador",
       "wave": 2,
-      "status": "em_implementacao",
-      "relatorioMaisRecente": null
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F2-eventos/avaliacoes/2026-12-15-2334-8acc67b.md"
     },
     {
       "id": "F3",
       "nome": "Motor de compras e gateway",
       "wave": 3,
-      "status": "planejada",
+      "status": "em_implementacao",
       "relatorioMaisRecente": null
     },
     {
