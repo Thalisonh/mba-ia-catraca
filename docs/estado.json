@@ -2,12 +2,54 @@
   "projeto": "catraca",
   "atualizadoEm": "2026-12-15",
   "features": [
-    { "id": "F1", "nome": "Fundação e contas", "wave": 1, "status": "em_implementacao", "relatorioMaisRecente": null },
-    { "id": "F2", "nome": "Eventos do organizador", "wave": 2, "status": "planejada", "relatorioMaisRecente": null },
-    { "id": "F3", "nome": "Motor de compras e gateway", "wave": 3, "status": "planejada", "relatorioMaisRecente": null },
-    { "id": "F4", "nome": "Vitrine e Meus ingressos", "wave": 4, "status": "planejada", "relatorioMaisRecente": null },
-    { "id": "F5", "nome": "API de parceiros", "wave": 4, "status": "planejada", "relatorioMaisRecente": null },
-    { "id": "F6", "nome": "Check-in e painel", "wave": 4, "status": "planejada", "relatorioMaisRecente": null },
-    { "id": "F7", "nome": "Cancelamento de evento", "wave": 4, "status": "planejada", "relatorioMaisRecente": null }
+    {
+      "id": "F1",
+      "nome": "Fundação e contas",
+      "wave": 1,
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F1-fundacao-contas/avaliacoes/2026-12-15-2330-c3045a0.md"
+    },
+    {
+      "id": "F2",
+      "nome": "Eventos do organizador",
+      "wave": 2,
+      "status": "em_implementacao",
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F3",
+      "nome": "Motor de compras e gateway",
+      "wave": 3,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F4",
+      "nome": "Vitrine e Meus ingressos",
+      "wave": 4,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F5",
+      "nome": "API de parceiros",
+      "wave": 4,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F6",
+      "nome": "Check-in e painel",
+      "wave": 4,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F7",
+      "nome": "Cancelamento de evento",
+      "wave": 4,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    }
   ]
 }
