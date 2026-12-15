@@ -4,7 +4,7 @@ import { clearSessionCookie, encodeSession, sessionCookie } from './session.js';
 import { authenticate, createParticipant, SignupError } from './users.js';
 
 function safeNext(next: unknown): string {
-  return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : '';
+  return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '';
 }
 
 function loginForm(error = '', next = '', email = ''): string {

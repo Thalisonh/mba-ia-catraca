@@ -13,6 +13,10 @@ describe('F1 — fundação e contas', () => {
       if (!requireOrganizer(req, reply)) return reply;
       return 'conteúdo de organizador';
     });
+    env.app.post('/organizer/probe/action', async (req, reply) => {
+      if (!requireOrganizer(req, reply)) return reply;
+      return 'ação de organizador';
+    });
   });
   after(async () => env.close());
   beforeEach(async () => resetDb(env.db));
@@ -95,5 +99,20 @@ describe('F1 — fundação e contas', () => {
   it('cookie de sessão adulterado é ignorado', async () => {
     const res = await env.app.inject({ method: 'GET', url: '/organizer/probe', headers: { cookie: 'catraca_sid=forjado.assinatura' } });
     assert.equal(res.statusCode, 302);
+  });
+
+  it('login volta para a página GET de origem, mas não para uma ação POST', async () => {
+    const get = await env.app.inject({ method: 'GET', url: '/organizer/probe' });
+    assert.equal(get.headers.location, '/login?next=%2Forganizer%2Fprobe');
+    const post = await env.app.inject({ method: 'POST', url: '/organizer/probe/action' });
+    assert.equal(post.statusCode, 302);
+    assert.equal(post.headers.location, '/login');
+
+    const back = await env.app.inject({ method: 'POST', url: '/login', payload: { email: ORG_A, password: 'catraca123', next: '/organizer/probe' } });
+    assert.equal(back.headers.location, '/organizer/probe');
+    for (const evil of ['//evil.example', '/\\evil.example', 'https://evil.example']) {
+      const res = await env.app.inject({ method: 'POST', url: '/login', payload: { email: ORG_A, password: 'catraca123', next: evil } });
+      assert.equal(res.headers.location, '/organizer/events', evil);
+    }
   });
 });

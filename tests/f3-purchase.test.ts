@@ -89,7 +89,16 @@ describe('F3 — motor de compras e gateway', () => {
   it('F3-C8: recusa libera a vaga', async () => {
     const eventId = await insertPublishedEvent(env.db, ORG_A, { capacity: 1 });
     const t = await buy(eventId, '0002');
-    assert.equal(await seats(eventId), 0);
+    // Nos testes o gateway responde em ~10 ms; segura a resposta para observar a vaga ocupada
+    // enquanto o ingresso está pendente, e depois libera para o worker recusar.
+    const held = await env.db.query(
+      "UPDATE tickets SET gateway_resolve_at = now() + interval '1 hour' WHERE id = $1 AND status = 'pending' RETURNING id",
+      [t.id],
+    );
+    if (held.rowCount === 1) {
+      assert.equal(await seats(eventId), 0);
+      await env.db.query('UPDATE tickets SET gateway_resolve_at = now() WHERE id = $1', [t.id]);
+    }
     await waitFor(async () => (await statusOf(t.id)) === 'declined');
     assert.equal(await seats(eventId), 1);
     const again = await buy(eventId, '0001');

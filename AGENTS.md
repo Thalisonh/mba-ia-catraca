@@ -19,7 +19,7 @@ Testes rodam só dentro do container de gates (Postgres descartável). Não rode
 2. Antes de codar, a feature tem `spec.md`, `plano.md` e `contrato.md` em `docs/features/<ID>-<nome>/`.
 3. Implemente na ordem das waves. Na wave paralela, cada feature em sua branch/worktree `feature/<ID>-<nome>`, integrada por PR.
 4. Rotas novas entram só por `src/features.ts`; processos de fundo só por `src/jobs.ts`.
-5. Regras de negócio que dependem de concorrência (lotação, cancelamento) usam transação com `SELECT ... FOR UPDATE` no evento (`src/db.ts#withTx`).
+5. Regras de negócio que dependem de concorrência (lotação, cancelamento) usam transação com `SELECT ... FOR UPDATE` no evento (`src/db.ts#withTx`). Uma operação que só precisa que o evento não mude enquanto decide (ex.: check-in) pode usar `FOR SHARE` no evento e `FOR UPDATE` na linha que altera.
 6. Status de ingresso usa os valores da API (`pending`, `confirmed`, `declined`, `cancelled`, `refunded`); a UI traduz.
 7. `npm run gates` precisa passar antes de abrir PR ou pedir avaliação.
 8. Quem implementa não avalia. A avaliação é feita por um agente com contexto separado, que lê só o contrato e o código, e grava um relatório **novo** em `docs/features/<ID>-<nome>/avaliacoes/`. Relatório commitado nunca é editado: correção gera outro relatório.
