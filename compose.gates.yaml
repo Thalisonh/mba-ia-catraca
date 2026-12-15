@@ -1,0 +1,29 @@
+# Ambiente isolado dos gates: banco descartável e a imagem "gates" com dependências de desenvolvimento.
+name: catraca-gates
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  gates:
+    build:
+      context: .
+      target: gates
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
+      NODE_ENV: test
+      TZ: America/Sao_Paulo
+    depends_on:
+      db:
+        condition: service_healthy

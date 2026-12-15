@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+*.log
+compose.override.yaml
+compose.gates.override.yaml

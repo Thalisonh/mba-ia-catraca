@@ -1,0 +1,29 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MVP de venda de ingressos para eventos pequenos",
+  "scripts": {
+    "up": "docker compose up -d --build --wait",
+    "down": "docker compose down -v --remove-orphans",
+    "gates": "sh scripts/gates.sh",
+    "logs": "docker compose logs -f app",
+    "start": "node dist/main.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --import tsx --test --test-reporter=spec --test-concurrency=1 'tests/**/*.test.ts'",
+    "check:all": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@fastify/formbody": "^8.0.2",
+    "fastify": "^5.6.1",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3"
+  }
+}
