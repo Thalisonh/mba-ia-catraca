@@ -69,3 +69,30 @@ export async function waitFor(fn: () => Promise<boolean>, timeoutMs = 3000, step
   }
   throw new Error(`condição não atingida em ${timeoutMs} ms`);
 }
+
+import { toLocalInput } from '../src/events/routes.js';
+
+export function futureInput(days = 30): string {
+  return toLocalInput(new Date(Date.now() + days * 24 * 3600 * 1000));
+}
+
+/** Cria um evento pela UI como o organizador do cookie e devolve o id. */
+export async function createEventViaUi(
+  app: FastifyInstance,
+  cookie: string,
+  fields: Partial<{ name: string; venue: string; startsAt: string; capacity: string; price: string }> = {},
+): Promise<string> {
+  const res = await app.inject({
+    method: 'POST',
+    url: '/organizer/events',
+    headers: { cookie },
+    payload: { name: 'Show Teste', venue: 'Teatro', startsAt: futureInput(), capacity: '2', price: '100', ...fields },
+  });
+  if (res.statusCode !== 302) throw new Error(`criação falhou: ${res.statusCode} ${res.body.slice(0, 300)}`);
+  return String(res.headers.location).split('/').pop()!;
+}
+
+export async function publishViaUi(app: FastifyInstance, cookie: string, eventId: string): Promise<void> {
+  const res = await app.inject({ method: 'POST', url: `/organizer/events/${eventId}/publish`, headers: { cookie } });
+  if (res.statusCode !== 200) throw new Error(`publicação falhou: ${res.statusCode}`);
+}

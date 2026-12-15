@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { eventRoutes } from './events/routes.js';
 
 /**
  * Ponto único de registro das rotas das features.
@@ -6,6 +7,5 @@ import type { FastifyInstance } from 'fastify';
  * só se toquem neste arquivo.
  */
 export async function registerFeatures(app: FastifyInstance): Promise<void> {
-  // features das waves 2-4 são registradas aqui
-  void app;
+  await app.register(eventRoutes); // F2
 }
