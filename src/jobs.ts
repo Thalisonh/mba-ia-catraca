@@ -1,12 +1,11 @@
 import type { FastifyBaseLogger } from 'fastify';
 import type { Config } from './config.js';
 import type { Db } from './db.js';
+import { startGatewayWorker } from './tickets/gateway.js';
 
-/** Inicia os processos de fundo (ex.: worker do gateway). Retorna a função que os para. */
+/** Inicia os processos de fundo. Retorna a função que os para. */
 export function startBackgroundJobs(db: Db, config: Config, log: FastifyBaseLogger): () => void {
   const stops: Array<() => void> = [];
-  void db;
-  void config;
-  void log;
+  stops.push(startGatewayWorker(db, config, log)); // F3
   return () => stops.forEach((stop) => stop());
 }

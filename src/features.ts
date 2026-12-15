@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { eventRoutes } from './events/routes.js';
+import { registerPurchaseEngine } from './tickets/index.js';
 
 /**
  * Ponto único de registro das rotas das features.
@@ -8,4 +9,5 @@ import { eventRoutes } from './events/routes.js';
  */
 export async function registerFeatures(app: FastifyInstance): Promise<void> {
   await app.register(eventRoutes); // F2
+  registerPurchaseEngine(); // F3
 }

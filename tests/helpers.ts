@@ -3,6 +3,7 @@ import { loadConfig, type Config } from '../src/config.js';
 import { createPool, migrate, type Db } from '../src/db.js';
 import { seed } from '../src/seed.js';
 import { buildApp } from '../src/server.js';
+import { startBackgroundJobs } from '../src/jobs.js';
 
 export interface TestEnv {
   db: Db;
@@ -20,11 +21,13 @@ export async function setupTestEnv(overrides: Partial<Config> = {}): Promise<Tes
   await migrate(db);
   await resetDb(db);
   const app = await buildApp(db, config);
+  const stopJobs = startBackgroundJobs(db, config, app.log);
   return {
     db,
     app,
     config,
     close: async () => {
+      stopJobs();
       await app.close();
       await db.end();
     },
@@ -96,3 +99,25 @@ export async function publishViaUi(app: FastifyInstance, cookie: string, eventId
   const res = await app.inject({ method: 'POST', url: `/organizer/events/${eventId}/publish`, headers: { cookie } });
   if (res.statusCode !== 200) throw new Error(`publicação falhou: ${res.statusCode}`);
 }
+
+/** id do usuário da seed pelo e-mail. */
+export async function userId(db: Db, email: string): Promise<string> {
+  const { rows } = await db.query<{ id: string }>('SELECT id FROM users WHERE email = $1', [email]);
+  return rows[0]!.id;
+}
+
+/** Cria e publica um evento direto no banco (atalho para testes de F3 em diante). */
+export async function insertPublishedEvent(
+  db: Db,
+  organizerEmail: string,
+  fields: Partial<{ capacity: number; priceCents: number; status: string; name: string }> = {},
+): Promise<string> {
+  const { rows } = await db.query<{ id: string }>(
+    `INSERT INTO events (organizer_id, name, venue, starts_at, capacity, price_cents, status)
+     VALUES ($1, $2, 'Local', now() + interval '30 days', $3, $4, $5) RETURNING id`,
+    [await userId(db, organizerEmail), fields.name ?? 'Evento', fields.capacity ?? 5, fields.priceCents ?? 10000, fields.status ?? 'published'],
+  );
+  return rows[0]!.id;
+}
+
+export const card = (last4: string) => `400000000000${last4}`;
