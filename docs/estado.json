@@ -20,35 +20,35 @@
       "id": "F3",
       "nome": "Motor de compras e gateway",
       "wave": 3,
-      "status": "em_implementacao",
-      "relatorioMaisRecente": null
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F3-compras-gateway/avaliacoes/2026-12-15-2340-2d1553d.md"
     },
     {
       "id": "F4",
       "nome": "Vitrine e Meus ingressos",
       "wave": 4,
-      "status": "planejada",
+      "status": "em_implementacao",
       "relatorioMaisRecente": null
     },
     {
       "id": "F5",
       "nome": "API de parceiros",
       "wave": 4,
-      "status": "planejada",
+      "status": "em_implementacao",
       "relatorioMaisRecente": null
     },
     {
       "id": "F6",
       "nome": "Check-in e painel",
       "wave": 4,
-      "status": "planejada",
+      "status": "em_implementacao",
       "relatorioMaisRecente": null
     },
     {
       "id": "F7",
       "nome": "Cancelamento de evento",
       "wave": 4,
-      "status": "planejada",
+      "status": "em_implementacao",
       "relatorioMaisRecente": null
     }
   ]
