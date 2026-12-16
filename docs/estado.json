@@ -1,6 +1,6 @@
 {
   "projeto": "catraca",
-  "atualizadoEm": "2026-12-15",
+  "atualizadoEm": "2026-12-16",
   "features": [
     {
       "id": "F1",
@@ -27,29 +27,35 @@
       "id": "F4",
       "nome": "Vitrine e Meus ingressos",
       "wave": 4,
-      "status": "em_implementacao",
-      "relatorioMaisRecente": null
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F4-vitrine/avaliacoes/2026-12-15-2352-775dbdf.md"
     },
     {
       "id": "F5",
       "nome": "API de parceiros",
       "wave": 4,
-      "status": "em_implementacao",
-      "relatorioMaisRecente": null
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F5-api-parceiros/avaliacoes/2026-12-15-2351-2d860b4.md"
     },
     {
       "id": "F6",
       "nome": "Check-in e painel",
       "wave": 4,
-      "status": "em_implementacao",
-      "relatorioMaisRecente": null
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F6-checkin-painel/avaliacoes/2026-12-15-2351-1199b36.md"
     },
     {
       "id": "F7",
       "nome": "Cancelamento de evento",
       "wave": 4,
-      "status": "em_implementacao",
-      "relatorioMaisRecente": null
+      "status": "aprovada",
+      "relatorioMaisRecente": "docs/features/F7-cancelamento/avaliacoes/2026-12-15-2352-a050d80.md"
     }
-  ]
+  ],
+  "integracao": {
+    "wave": 4,
+    "status": "em_avaliacao",
+    "relatorioMaisRecente": "docs/avaliacoes/integracao-wave4/2026-12-16-0002-29ea10b.md",
+    "observacao": "Primeira avaliação reprovou só no passo 18 (faltavam README e estado atualizado). Ela também cobre o ajuste da F7 em dbc903c (singular do aviso), feito depois da avaliação da feature."
+  }
 }

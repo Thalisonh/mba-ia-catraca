@@ -37,3 +37,5 @@ Testes rodam só dentro do container de gates (Postgres descartável). Não rode
 | Testes | `tests/` |
 | Harness | `package.json` (scripts), `compose.yaml`, `compose.gates.yaml`, `scripts/gates.sh` |
 | Prompt de avaliação | `docs/avaliacao.md` |
+| Avaliações da integração (fluxo completo) | `docs/avaliacoes/integracao-wave4/` |
+| Como rodar, credenciais, decisões | `README.md` |
