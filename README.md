@@ -36,9 +36,9 @@ O gateway é simulado e não usa chave real. Pelos 4 últimos dígitos do cartã
 Exemplo de compra pela API:
 
 ```sh
-curl -s -X POST http://localhost:3000/api/partner/purchases \
+curl -s -X POST http://localhost:3000/api/partner/events/<eventId>/purchases \
   -H 'X-Api-Key: catraca-parceiro-demo-key' -H 'Content-Type: application/json' \
-  -d '{"eventId":"<id>","buyerEmail":"cliente@example.com","cardNumber":"4000000000000001"}'
+  -d '{"buyerEmail":"cliente@example.com","cardNumber":"4000000000000001"}'
 ```
 
 ## Mapa dos artefatos
