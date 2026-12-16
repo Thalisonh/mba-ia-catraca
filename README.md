@@ -67,10 +67,10 @@ As features F4, F5, F6 e F7 foram implementadas ao mesmo tempo, por quatro agent
 
 | Feature | Branch | PR |
 |---|---|---|
-| F4 Vitrine | `feature/F4-vitrine` | PR_F4 |
-| F5 API de parceiros | `feature/F5-api-parceiros` | PR_F5 |
-| F6 Check-in e painel | `feature/F6-checkin-painel` | PR_F6 |
-| F7 Cancelamento | `feature/F7-cancelamento` | PR_F7 |
+| F4 Vitrine | `feature/F4-vitrine` | [#1](https://github.com/Thalisonh/mba-ia-catraca/pull/1) |
+| F5 API de parceiros | `feature/F5-api-parceiros` | [#2](https://github.com/Thalisonh/mba-ia-catraca/pull/2) |
+| F6 Check-in e painel | `feature/F6-checkin-painel` | [#3](https://github.com/Thalisonh/mba-ia-catraca/pull/3) |
+| F7 Cancelamento | `feature/F7-cancelamento` | [#4](https://github.com/Thalisonh/mba-ia-catraca/pull/4) |
 
 Prova do paralelismo: o primeiro commit de cada branch é anterior ao último commit das outras (`git log --format="%h %ad %s" --date=iso main..<branch>` em cada uma).
 
