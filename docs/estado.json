@@ -54,8 +54,8 @@
   ],
   "integracao": {
     "wave": 4,
-    "status": "em_avaliacao",
-    "relatorioMaisRecente": "docs/avaliacoes/integracao-wave4/2026-12-16-0002-29ea10b.md",
-    "observacao": "Primeira avaliação reprovou só no passo 18 (faltavam README e estado atualizado). Ela também cobre o ajuste da F7 em dbc903c (singular do aviso), feito depois da avaliação da feature."
+    "status": "aprovada",
+    "relatorioMaisRecente": "docs/avaliacoes/integracao-wave4/2026-12-16-0007-70831f0.md",
+    "observacao": "Primeira avaliação (2026-12-16-0002-29ea10b) aprovou os passos 1–17 e reprovou o 18 por falta de README e estado; a segunda aprovou o 18. A primeira também cobre o ajuste da F7 em dbc903c (singular do aviso). Pendente na publicação: abrir os PRs da wave 4 no GitHub e pôr os links no README."
   }
 }
